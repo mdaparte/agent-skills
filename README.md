@@ -53,11 +53,19 @@ A structured, hypothesis-driven debugging workflow for hard-to-diagnose bugs. In
 
 ## Contributing
 
-PRs welcome. Each skill lives in its own folder with a `SKILL.md` file following the frontmatter format:
+PRs welcome. To add a new skill:
 
-```yaml
----
-name: skill-name
-description: What it does and when to use it
----
-```
+1. Create a folder with your skill name (e.g. `git-release/`)
+2. Add a `SKILL.md` with the required frontmatter:
+   ```yaml
+   ---
+   name: your-skill-name
+   description: What it does and when the agent should invoke it — be specific.
+   ---
+   ```
+3. Add a row to the Skills table above
+4. Open a PR with a brief description and an example scenario
+
+The `description` field is the most important part — agents use it to decide when to invoke the skill. Make it specific and trigger-aware.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the full guide: naming rules, how to write good phases and escape conditions, testing checklist, and PR guidelines.
